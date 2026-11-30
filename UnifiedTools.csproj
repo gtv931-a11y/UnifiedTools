@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <RootNamespace>UnifiedTools</RootNamespace>
+    <AssemblyName>UnifiedTools</AssemblyName>
+    <RevitInstallDir>C:\Program Files\Autodesk\Revit 2026\</RevitInstallDir>
+    <AddinsDir>$(AppData)\Autodesk\Revit\Addins\2026\</AddinsDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="RevitAPI">
+      <HintPath>$(RevitInstallDir)RevitAPI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="RevitAPIUI">
+      <HintPath>$(RevitInstallDir)RevitAPIUI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Icons are embedded; IconLoader also falls back to an "Icons" folder next to the DLL. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\Icons\*.png" />
+  </ItemGroup>
+
+  <!-- Deploy to the Revit 2026 add-ins folder after each build. -->
+  <Target Name="DeployAddin" AfterTargets="Build">
+    <MakeDir Directories="$(AddinsDir)UnifiedTools" />
+    <ItemGroup>
+      <BuiltFiles Include="$(OutDir)UnifiedTools.dll;$(OutDir)UnifiedTools.pdb" />
+    </ItemGroup>
+    <Copy SourceFiles="@(BuiltFiles)" DestinationFolder="$(AddinsDir)UnifiedTools" />
+    <Copy SourceFiles="$(ProjectDir)UnifiedTools.addin" DestinationFolder="$(AddinsDir)" />
+  </Target>
+
+</Project>

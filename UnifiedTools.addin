@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>Unified Tools</Name>
+    <Assembly>UnifiedTools\UnifiedTools.dll</Assembly>
+    <AddInId>7B3C1E52-4D8A-4F6B-9A21-5E0C8D74A3F1</AddInId>
+    <FullClassName>UnifiedTools.App</FullClassName>
+    <VendorId>UNIFIED</VendorId>
+    <VendorDescription>Unified Tools for Revit 2026</VendorDescription>
+  </AddIn>
+</RevitAddIns>
